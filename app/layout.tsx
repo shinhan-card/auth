@@ -18,40 +18,46 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className={inter.className}>
-        <div className="min-h-screen bg-slate-50">
+        <div className="min-h-screen bg-white">
           {/* Header */}
-          <header className="border-b bg-white shadow-sm">
-            <div className="container mx-auto px-4 py-4">
+          <header className="border-b bg-white shadow-sm sticky top-0 z-50 backdrop-blur-sm bg-white/95">
+            <div className="container mx-auto px-6 py-5">
               <div className="flex items-center justify-between">
-                <Link href="/" className="flex items-center space-x-2">
-                  <h1 className="text-2xl font-bold text-slate-900">
-                    Authentication Ops Portal
-                  </h1>
+                <Link href="/" className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                    신
+                  </div>
+                  <div>
+                    <h1 className="text-xl font-bold text-slate-900">
+                      인증 업무 포털
+                    </h1>
+                    <p className="text-xs text-slate-500">Authentication Operations</p>
+                  </div>
                 </Link>
-                <nav className="flex items-center space-x-6">
+                <nav className="flex items-center space-x-8">
                   <Link
                     href="/"
-                    className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                    className="text-base font-medium text-slate-700 hover:text-primary transition-colors"
                   >
-                    Dashboard
+                    홈
                   </Link>
                   <Link
                     href="/services"
-                    className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                    className="text-base font-medium text-slate-700 hover:text-primary transition-colors"
                   >
-                    Services
+                    인증수단
                   </Link>
                   <Link
                     href="/issues"
-                    className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                    className="text-base font-medium text-slate-700 hover:text-primary transition-colors"
                   >
-                    Issues
+                    이슈
                   </Link>
                   <Link
                     href="/vendors"
-                    className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                    className="text-base font-medium text-slate-700 hover:text-primary transition-colors"
                   >
-                    Vendors
+                    업체
                   </Link>
                 </nav>
               </div>
@@ -59,7 +65,7 @@ export default function RootLayout({
           </header>
 
           {/* Main Content */}
-          <main className="container mx-auto px-4 py-8">{children}</main>
+          <main className="container mx-auto px-6 py-12 max-w-7xl">{children}</main>
 
           {/* Footer */}
           <footer className="border-t bg-white mt-12">

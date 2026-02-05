@@ -17,15 +17,6 @@ export default function DashboardPage() {
     return sum;
   }, 0);
   
-  const totalMonthlyRevenue = allServices.reduce((sum, service) => {
-    if (service.cost_type === "Revenue") {
-      return sum + service.monthly_cost_or_revenue;
-    }
-    return sum;
-  }, 0);
-  
-  const netCostRevenue = totalMonthlyRevenue - totalMonthlyCost;
-  
   const upcomingRenewals = allServices.filter(service => {
     const days = getDaysUntil(service.renew_date);
     return days <= 30 && days >= 0;
@@ -106,16 +97,16 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              월간 순비용/매출
+              월간 인증 비용
             </CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className={`text-2xl font-bold ${netCostRevenue >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-              {formatCurrency(netCostRevenue)}
+            <div className="text-2xl font-bold text-red-600">
+              {formatCurrency(totalMonthlyCost)}
             </div>
             <p className="text-xs text-muted-foreground">
-              매출 {formatCurrency(totalMonthlyRevenue)} - 비용 {formatCurrency(totalMonthlyCost)}
+              전체 인증 수단 운영 비용
             </p>
           </CardContent>
         </Card>

@@ -10,7 +10,7 @@ export default function IssueDetailClient({ mdxCode }: IssueDetailClientProps) {
   const MDXContent = useMDXComponent(mdxCode);
   
   return (
-    <div className="prose prose-slate max-w-none">
+    <div className="prose prose-slate prose-lg max-w-none leading-relaxed">
       <MDXContent />
     </div>
   );

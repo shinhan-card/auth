@@ -51,10 +51,10 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ s
 
       {/* Header */}
       <div>
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div className="flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">{vendor.name}</h1>
-            <p className="text-lg text-muted-foreground mt-2">{vendor.contract_scope}</p>
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div className="flex-1 space-y-3">
+            <h1 className="text-4xl font-bold tracking-tight leading-tight">{vendor.name}</h1>
+            <p className="text-lg text-muted-foreground leading-relaxed">{vendor.contract_scope}</p>
           </div>
           <Badge variant={getTypeColor(vendor.type) as any} className="text-sm px-3 py-1">
             {vendor.type}
@@ -63,33 +63,40 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ s
       </div>
 
       {/* Contract Summary */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>과금 방식</CardDescription>
-            <CardTitle className="text-lg">{vendor.pricing_summary}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>계약 갱신일</CardDescription>
-            <CardTitle className="text-lg">{formatDate(vendor.renew_date)}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>SLA</CardDescription>
-            <CardTitle className="text-lg">{vendor.sla}</CardTitle>
-          </CardHeader>
-        </Card>
-      </div>
-
-      {/* Vendor Details */}
-      <Card>
+      <Card className="border-2 bg-slate-50/50">
         <CardHeader>
-          <CardTitle>업체 상세 정보</CardTitle>
+          <CardTitle className="text-xl">📋 계약 요약</CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            이 업체와의 주요 계약 조건입니다.
+          </CardDescription>
         </CardHeader>
         <CardContent>
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground font-medium">과금 방식</p>
+              <p className="text-lg font-semibold leading-tight">{vendor.pricing_summary}</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground font-medium">계약 갱신일</p>
+              <p className="text-lg font-semibold">{formatDate(vendor.renew_date)}</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground font-medium">SLA</p>
+              <p className="text-lg font-semibold leading-tight">{vendor.sla}</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Vendor Details */}
+      <Card className="border-2">
+        <CardHeader className="space-y-2">
+          <CardTitle className="text-2xl">📄 업체 상세 정보</CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            계약 조건, SLA, 최근 이슈 등 상세 내용입니다.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="p-8">
           <VendorContentClient mdxCode={vendor.body.code} />
         </CardContent>
       </Card>
@@ -98,10 +105,12 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ s
       <VendorDetailClient contacts={vendor.contacts} />
 
       {/* Related Services */}
-      <Card>
-        <CardHeader>
-          <CardTitle>관련 서비스 ({relatedServices.length})</CardTitle>
-          <CardDescription>이 업체를 사용하는 당사 서비스</CardDescription>
+      <Card className="border-2">
+        <CardHeader className="space-y-2">
+          <CardTitle className="text-2xl">🔗 관련 서비스 ({relatedServices.length})</CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            이 업체를 활용하는 당사의 인증 서비스입니다.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {relatedServices.length > 0 ? (

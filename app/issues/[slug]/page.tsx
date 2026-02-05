@@ -55,9 +55,9 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ sl
 
       {/* Header */}
       <div>
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div className="flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">{issue.title}</h1>
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div className="flex-1 space-y-3">
+            <h1 className="text-4xl font-bold tracking-tight leading-tight">{issue.title}</h1>
           </div>
           <div className="flex gap-2 flex-wrap justify-end">
             <Badge variant={getStatusColor(issue.status) as any} className="text-sm px-3 py-1">
@@ -78,12 +78,15 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ sl
       </div>
 
       {/* Meta Info */}
-      <Card>
-        <CardHeader>
-          <CardTitle>이슈 정보</CardTitle>
+      <Card className="border-2 bg-slate-50/50">
+        <CardHeader className="space-y-2">
+          <CardTitle className="text-xl">📋 이슈 정보</CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            이슈의 기본 정보와 진행 상황입니다.
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <dl className="grid grid-cols-2 gap-4 text-sm">
+          <dl className="grid grid-cols-2 gap-6 text-base">
             <div>
               <dt className="text-muted-foreground mb-1">관련 서비스</dt>
               <dd className="font-medium">
@@ -121,12 +124,14 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ sl
       </Card>
 
       {/* Issue Content */}
-      <Card>
-        <CardHeader>
-          <CardTitle>상세 내용</CardTitle>
-          <CardDescription>배경, 영향, 대응 현황 및 다음 액션</CardDescription>
+      <Card className="border-2">
+        <CardHeader className="space-y-2">
+          <CardTitle className="text-2xl">📖 상세 내용</CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            이슈의 배경, 영향, 원인 분석, 대응 현황, 다음 액션 계획입니다.
+          </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-8">
           <IssueDetailClient mdxCode={issue.body.code} />
         </CardContent>
       </Card>

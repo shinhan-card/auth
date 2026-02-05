@@ -20,12 +20,14 @@ export default function VendorDetailClient({ contacts }: VendorDetailClientProps
   };
 
   return (
-    <Card>
+    <Card className="border-2">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <div>
-            <CardTitle>담당자 정보</CardTitle>
-            <CardDescription>업체 담당자 연락처</CardDescription>
+          <div className="space-y-2">
+            <CardTitle className="text-2xl">👤 담당자 정보</CardTitle>
+            <CardDescription className="text-base leading-relaxed">
+              업체 담당자 연락처입니다. 개인정보 보호를 위해 기본적으로 마스킹 처리되어 있습니다.
+            </CardDescription>
           </div>
           <div className="flex items-center gap-2">
             {showContacts ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}

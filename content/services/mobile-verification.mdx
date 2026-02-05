@@ -1,0 +1,107 @@
+---
+title: 휴대폰 본인확인
+slug: mobile-verification
+subtitle: 대중성 최고/비용 민감, 대체수단 유도와 장애 전환전략이 핵심
+category: 본인확인
+cost_type: Cost
+status: Watch
+channels: ["Web", "App"]
+tags: ["본인확인", "휴대폰", "고비용", "대중성"]
+billing_unit: 원/건
+unit_cost: 120
+monthly_volume: 3800000
+monthly_cost_or_revenue: 456000000
+kpi_notes: 월 380만건, 건당 120원 비용. 가장 많이 사용되는 수단이지만 비용 부담 큼.
+owners:
+  - name: 이모바일
+    role: 서비스 Owner
+    org: 인증본부
+    contact: lee.mobile@company.com
+  - name: 최코스트
+    role: 비용 최적화 담당
+    org: 재무팀
+    contact: choi.cost@company.com
+vendors:
+  - name: KCB
+    slug: kcb
+    role: 본인확인기관(Aggregator)
+  - name: 통신3사
+    slug: telco-consortium
+    role: 통신사 컨소시엄
+renew_date: 2026-09-15
+last_updated: 2026-02-04
+---
+
+# Overview
+
+## What it is
+휴대폰 본인확인은 사용자의 휴대폰 번호와 통신사 정보를 활용하여 실명 인증을 수행하는 가장 대중적인 본인 확인 수단입니다. 통신 3사(SKT, KT, LG U+)의 가입자 정보를 KCB를 통해 조회하여 인증합니다.
+
+## Where it is used
+- 신규 회원가입 (기본 인증 수단)
+- 비밀번호 찾기/재설정
+- 본인 명의 계좌 등록
+- 전 채널(Web, Mobile App, PC) 지원
+
+## Why it matters
+전체 본인 인증의 약 60%를 차지하는 가장 대중적인 수단입니다. 하지만 건당 120원의 비용이 발생하여 월 4.5억원 이상의 비용이 지출되고 있습니다. 비용 최적화를 위해 카드/생체인증 등 대체 수단으로의 유도가 중요합니다.
+
+# Pricing & Billing
+
+## Billing Rules
+- 기본 단가: 건당 120원 (성공/실패 무관, 요청 건 기준)
+- 월간 정산: 익월 10일 청구
+- VAT 별도
+
+## Exceptions / Edge cases
+- 시스템 장애로 인한 무응답: 과금 제외 협의 (월 1회 정산 시 차감)
+- 테스트 계정: 월 1,000건 무료 (초과 시 정상 과금)
+- 외국인 명의 휴대폰: 별도 수수료 (+50원/건)
+
+# Current Issues
+
+- **[ISSUE-003]** 비용 급증: 작년 대비 20% 증가, 예산 초과 우려 (S1, Open)
+- **[ISSUE-004]** 통신사 장애 대응: KT 장애 시 자동 우회 전략 미비 (S2, Monitoring)
+- **[ISSUE-005]** 사용자 이탈: 인증 단계가 복잡하여 이탈률 15% (S3, Open)
+
+# BAU Checklist
+
+## Daily
+- [ ] 전일 거래량 및 비용 확인
+- [ ] 통신 3사 API 가용성 체크
+- [ ] 오류율 모니터링 (정상: 3% 이하)
+
+## Weekly
+- [ ] 주간 비용 리포트 (vs 예산)
+- [ ] 대체 수단 전환율 분석
+- [ ] 통신사별 성공률 비교
+
+## Monthly
+- [ ] 월간 정산서 검증 및 승인
+- [ ] 비용 최적화 방안 검토
+- [ ] 대체 수단 프로모션 효과 측정
+
+# Progress
+
+## Q1 2026
+- ✅ 비용 모니터링 대시보드 구축 완료 (1월)
+- 🚧 카드 인증 유도 팝업 A/B 테스트 진행 중 (2월)
+- 📅 생체인증 우선 제안 로직 개발 예정 (3월)
+
+## Q2 2026 (Planned)
+- 통신사 장애 시 자동 우회 시스템 구축
+- 간편 인증(PASS) 연동으로 대체 수단 확대
+- 해외 거주자용 대체 인증 도입
+
+## Recent Decisions
+- (2026-01-20) 비용 절감 목표: 월 4억원 이하로 축소 (대체수단 유도)
+- (2026-02-01) 신규 가입자 대상 카드 인증 우선 제안 정책 도입
+
+# Vendors & Owners
+
+| 구분 | 이름 | 역할 | 조직 | 비고 |
+|------|------|------|------|------|
+| 내부 담당 | 이모바일 | 서비스 Owner | 인증본부 | 전체 운영 책임 |
+| 내부 담당 | 최코스트 | 비용 최적화 | 재무팀 | 비용 관리 및 절감 방안 |
+| 외부 업체 | KCB | Aggregator | - | 본인확인기관 |
+| 외부 업체 | 통신3사 | 통신사 | - | SKT, KT, LG U+ |

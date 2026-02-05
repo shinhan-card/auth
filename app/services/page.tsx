@@ -85,22 +85,29 @@ export default function ServicesPage() {
   const statuses = ["Stable", "Watch", "AtRisk", "Improving"];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Service Catalog</h1>
-        <p className="text-muted-foreground mt-2">
-          전체 인증 서비스 목록 및 상세 정보
+      <div className="space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="h-1 w-12 bg-primary rounded-full"></div>
+          <h1 className="text-4xl font-bold tracking-tight">인증 수단 가이드</h1>
+        </div>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-4xl">
+          당사가 운영 중인 모든 인증 수단의 상세 정보를 확인하세요. 
+          각 수단별 비용, 운영 방법, 관련 이슈를 체계적으로 정리했습니다.
         </p>
       </div>
 
       {/* Search & Filters */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Filter className="h-5 w-5" />
+      <Card className="border-2">
+        <CardHeader className="space-y-2">
+          <CardTitle className="flex items-center gap-2 text-xl">
+            <Filter className="h-6 w-6" />
             검색 및 필터
           </CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            원하는 인증 수단을 빠르게 찾을 수 있습니다.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Search */}
@@ -201,46 +208,46 @@ export default function ServicesPage() {
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredAndSortedServices.map((service) => (
             <Link key={service.slug} href={`/services/${service.slug}`}>
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
-                <CardHeader>
+              <Card className="hover:shadow-lg transition-all hover:border-primary/50 cursor-pointer h-full">
+                <CardHeader className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="text-lg">{service.title}</CardTitle>
-                    <Badge variant={getStatusColor(service.status) as any}>
+                    <CardTitle className="text-xl leading-tight">{service.title}</CardTitle>
+                    <Badge variant={getStatusColor(service.status) as any} className="shrink-0">
                       {service.status}
                     </Badge>
                   </div>
-                  <CardDescription className="line-clamp-2">
+                  <CardDescription className="text-sm leading-relaxed line-clamp-3 min-h-[4rem]">
                     {service.subtitle}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     <div className="flex items-center gap-2">
                       <Badge variant="outline">{service.category}</Badge>
                       <Badge variant={service.cost_type === "Revenue" ? "success" : "secondary"}>
                         {service.cost_type === "Revenue" ? "수익" : "비용"}
                       </Badge>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-sm">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between text-sm py-2 border-b">
                         <span className="text-muted-foreground">이용 단가</span>
-                        <span className="font-medium">{service.billing_unit} {formatNumber(service.unit_cost)}</span>
+                        <span className="font-semibold text-base">{service.billing_unit} {formatNumber(service.unit_cost)}</span>
                       </div>
-                      <div className="flex items-center justify-between text-sm">
+                      <div className="flex items-center justify-between text-sm py-2 border-b">
                         <span className="text-muted-foreground">월 이용량</span>
-                        <span className="font-medium">{formatNumber(service.monthly_volume)}건</span>
+                        <span className="font-semibold text-base">{formatNumber(service.monthly_volume)}건</span>
                       </div>
-                      <div className="flex items-center justify-between text-sm">
+                      <div className="flex items-center justify-between text-sm py-2 border-b">
                         <span className="text-muted-foreground">월 {service.cost_type === "Cost" ? "비용" : "매출"}</span>
-                        <span className={`font-medium ${service.cost_type === "Revenue" ? "text-green-600" : "text-red-600"}`}>
+                        <span className={`font-semibold text-base ${service.cost_type === "Revenue" ? "text-green-600" : "text-red-600"}`}>
                           {formatCurrency(service.monthly_cost_or_revenue)}
                         </span>
                       </div>
                     </div>
-                    <div className="flex gap-1 flex-wrap">
+                    <div className="flex gap-2 flex-wrap pt-1">
                       {service.channels.map((channel) => (
                         <Badge key={channel} variant="outline" className="text-xs">
                           {channel}

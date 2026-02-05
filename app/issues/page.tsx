@@ -68,22 +68,29 @@ export default function IssuesPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Issue Tracker</h1>
-        <p className="text-muted-foreground mt-2">
-          인증 서비스 관련 이슈 추적 및 관리
+      <div className="space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="h-1 w-12 bg-primary rounded-full"></div>
+          <h1 className="text-4xl font-bold tracking-tight">이슈 관리</h1>
+        </div>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-4xl">
+          인증 수단 운영 과정에서 발생하는 모든 이슈를 추적하고 관리합니다. 
+          비용, 보안, UX, 인프라 등 다양한 영역의 문제와 해결 방안을 확인하세요.
         </p>
       </div>
 
       {/* Search & Filters */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Filter className="h-5 w-5" />
+      <Card className="border-2">
+        <CardHeader className="space-y-2">
+          <CardTitle className="flex items-center gap-2 text-xl">
+            <Filter className="h-6 w-6" />
             검색 및 필터
           </CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            상태, 심각도, 관련 서비스별로 이슈를 필터링하세요.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Search */}

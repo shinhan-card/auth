@@ -35,22 +35,29 @@ export default function VendorsPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Vendor Directory</h1>
-        <p className="text-muted-foreground mt-2">
-          협력 업체 및 담당자 정보
+      <div className="space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="h-1 w-12 bg-primary rounded-full"></div>
+          <h1 className="text-4xl font-bold tracking-tight">협력 업체 디렉토리</h1>
+        </div>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-4xl">
+          인증 서비스를 함께 운영하는 협력 업체의 정보입니다. 
+          계약 조건, SLA, 담당자 연락처를 확인하고 관리하세요.
         </p>
       </div>
 
       {/* Search */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Search className="h-5 w-5" />
+      <Card className="border-2">
+        <CardHeader className="space-y-2">
+          <CardTitle className="flex items-center gap-2 text-xl">
+            <Search className="h-6 w-6" />
             검색
           </CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            업체명, 유형, 계약 범위로 검색하세요.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="relative">
@@ -73,21 +80,21 @@ export default function VendorsPage() {
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredVendors.map((vendor) => (
             <Link key={vendor.slug} href={`/vendors/${vendor.slug}`}>
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
-                <CardHeader>
+              <Card className="hover:shadow-lg transition-all hover:border-primary/50 cursor-pointer h-full">
+                <CardHeader className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Building2 className="h-5 w-5 text-muted-foreground" />
-                      <CardTitle className="text-lg">{vendor.name}</CardTitle>
+                      <Building2 className="h-6 w-6 text-muted-foreground" />
+                      <CardTitle className="text-xl leading-tight">{vendor.name}</CardTitle>
                     </div>
-                    <Badge variant={getTypeColor(vendor.type) as any}>
+                    <Badge variant={getTypeColor(vendor.type) as any} className="shrink-0">
                       {vendor.type}
                     </Badge>
                   </div>
-                  <CardDescription className="line-clamp-2">
+                  <CardDescription className="text-sm leading-relaxed line-clamp-2 min-h-[2.5rem]">
                     {vendor.contract_scope}
                   </CardDescription>
                 </CardHeader>

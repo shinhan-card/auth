@@ -50,30 +50,34 @@ export default function ServiceDetailClient({ service, relatedIssues, mdxCode }:
       </TabsList>
 
       <TabsContent value="overview" className="space-y-4">
-        <Card>
-          <CardContent className="prose prose-slate max-w-none p-6">
+        <Card className="border-2">
+          <CardContent className="prose prose-slate prose-lg max-w-none p-8 leading-relaxed">
             <MDXContent />
           </CardContent>
         </Card>
       </TabsContent>
 
       <TabsContent value="pricing" className="space-y-4">
-        <Card>
-          <CardHeader>
-            <CardTitle>Pricing & Billing</CardTitle>
-            <CardDescription>과금 기준 및 예외 사항</CardDescription>
+        <Card className="border-2">
+          <CardHeader className="space-y-2">
+            <CardTitle className="text-2xl">💰 비용 및 과금</CardTitle>
+            <CardDescription className="text-base leading-relaxed">
+              과금 기준, 단가, 예외 사항을 확인하세요.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="prose prose-slate max-w-none">
+          <CardContent className="prose prose-slate prose-lg max-w-none leading-relaxed">
             <MDXContent />
           </CardContent>
         </Card>
       </TabsContent>
 
       <TabsContent value="issues" className="space-y-4">
-        <Card>
-          <CardHeader>
-            <CardTitle>연관 이슈 ({relatedIssues.length})</CardTitle>
-            <CardDescription>이 서비스와 관련된 이슈 목록</CardDescription>
+        <Card className="border-2">
+          <CardHeader className="space-y-2">
+            <CardTitle className="text-2xl">🔍 연관 이슈 ({relatedIssues.length})</CardTitle>
+            <CardDescription className="text-base leading-relaxed">
+              이 서비스와 관련하여 현재 진행 중이거나 해결된 이슈 목록입니다.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {relatedIssues.length > 0 ? (
@@ -111,36 +115,42 @@ export default function ServiceDetailClient({ service, relatedIssues, mdxCode }:
       </TabsContent>
 
       <TabsContent value="bau" className="space-y-4">
-        <Card>
-          <CardHeader>
-            <CardTitle>BAU Checklist</CardTitle>
-            <CardDescription>평시 업무 체크리스트</CardDescription>
+        <Card className="border-2">
+          <CardHeader className="space-y-2">
+            <CardTitle className="text-2xl">✅ 일상 업무 (BAU)</CardTitle>
+            <CardDescription className="text-base leading-relaxed">
+              이 인증 수단을 운영하면서 정기적으로 수행해야 할 업무입니다.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="prose prose-slate max-w-none">
+          <CardContent className="prose prose-slate prose-lg max-w-none leading-relaxed">
             <MDXContent />
           </CardContent>
         </Card>
       </TabsContent>
 
       <TabsContent value="progress" className="space-y-4">
-        <Card>
-          <CardHeader>
-            <CardTitle>진척 현황</CardTitle>
-            <CardDescription>로드맵 및 최근 결정 사항</CardDescription>
+        <Card className="border-2">
+          <CardHeader className="space-y-2">
+            <CardTitle className="text-2xl">📅 진행 상황</CardTitle>
+            <CardDescription className="text-base leading-relaxed">
+              분기별 로드맵과 최근 의사결정 사항을 확인하세요.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="prose prose-slate max-w-none">
+          <CardContent className="prose prose-slate prose-lg max-w-none leading-relaxed">
             <MDXContent />
           </CardContent>
         </Card>
       </TabsContent>
 
       <TabsContent value="vendors" className="space-y-4">
-        <Card>
+        <Card className="border-2">
           <CardHeader>
             <div className="flex items-center justify-between">
-              <div>
-                <CardTitle>Vendors & Owners</CardTitle>
-                <CardDescription>관련 업체 및 담당자 정보</CardDescription>
+              <div className="space-y-2">
+                <CardTitle className="text-2xl">👥 담당자 및 업체</CardTitle>
+                <CardDescription className="text-base leading-relaxed">
+                  내부 담당자와 협력 업체 정보입니다.
+                </CardDescription>
               </div>
               <div className="flex items-center gap-2">
                 {showContacts ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}

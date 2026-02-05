@@ -56,10 +56,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {/* Header */}
       <div>
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div className="flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">{service.title}</h1>
-            <p className="text-lg text-muted-foreground mt-2">{service.subtitle}</p>
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div className="flex-1 space-y-3">
+            <h1 className="text-4xl font-bold tracking-tight leading-tight">{service.title}</h1>
+            <p className="text-lg text-muted-foreground leading-relaxed">{service.subtitle}</p>
           </div>
           <div className="flex gap-2 flex-wrap justify-end">
             <Badge variant={getStatusColor(service.status) as any} className="text-sm px-3 py-1">
@@ -83,34 +83,36 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </div>
 
       {/* KPI Row */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>과금 단위</CardDescription>
-            <CardTitle className="text-2xl">{service.billing_unit}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>이용 단가</CardDescription>
-            <CardTitle className="text-2xl">{formatCurrency(service.unit_cost)}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>월 이용량</CardDescription>
-            <CardTitle className="text-2xl">{formatNumber(service.monthly_volume)}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>월 {service.cost_type === "Cost" ? "비용" : "매출"}</CardDescription>
-            <CardTitle className={`text-2xl ${service.cost_type === "Revenue" ? "text-green-600" : "text-red-600"}`}>
-              {formatCurrency(service.monthly_cost_or_revenue)}
-            </CardTitle>
-          </CardHeader>
-        </Card>
-      </div>
+      <Card className="border-2 bg-slate-50/50">
+        <CardHeader>
+          <CardTitle className="text-xl">📈 주요 지표</CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            이 인증 수단의 비용 및 이용 현황입니다.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-6 md:grid-cols-4">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground font-medium">과금 단위</p>
+              <p className="text-2xl font-bold">{service.billing_unit}</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground font-medium">이용 단가</p>
+              <p className="text-2xl font-bold">{formatCurrency(service.unit_cost)}</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground font-medium">월 이용량</p>
+              <p className="text-2xl font-bold">{formatNumber(service.monthly_volume)}건</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground font-medium">월 {service.cost_type === "Cost" ? "비용" : "매출"}</p>
+              <p className={`text-2xl font-bold ${service.cost_type === "Revenue" ? "text-green-600" : "text-red-600"}`}>
+                {formatCurrency(service.monthly_cost_or_revenue)}
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {service.kpi_notes && (
         <Card className="bg-amber-50 border-amber-200">
